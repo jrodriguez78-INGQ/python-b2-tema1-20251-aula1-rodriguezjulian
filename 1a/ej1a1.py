@@ -37,23 +37,22 @@ from typing import ByteString, Union
 
 
 def text_to_bytes(text: str) -> bytes:
-    # Write here your code
-    pass
-
+    # Convierte el texto a bytes utilizando UTF-8
+    return text.encode("utf-8")
 
 def reverse_bytes(bytes_data: ByteString) -> bytearray:
-    # Write here your code
-    pass
-
+    # Invierte el orden de los bytes
+    return bytearray(bytes_data[::-1])
 
 def increment_bytearray_rollover(byte_array: bytearray) -> bytearray:
-    # Write here your code
-    pass
-
+    # Incrementa cada byte y vuelve a 0 cuando llega a 256
+    for i in range(len(byte_array)):
+        byte_array[i] = (byte_array[i] + 1) % 256
+    return byte_array    
 
 def bytes_to_text(bytes_data: Union[bytes, bytearray]) -> str:
-    # Write here your code
-    pass
+    # Decodifica los bytes utilizando UTF-8
+    return bytes_data.decode("utf-8")
 
 
 # Para probar el código, descomenta las siguientes líneas
