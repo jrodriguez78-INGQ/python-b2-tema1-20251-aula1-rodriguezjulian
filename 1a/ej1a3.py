@@ -74,23 +74,29 @@ from typing import Tuple, Dict, List, Type
 
 
 def define_types() -> Tuple[Type[namedtuple], Type[namedtuple]]:
-    # Write here your code
-    pass
-
+    # Define los tipos Book y User
+    Book = namedtuple("Book", ["title", "author", "isbn"])
+    User = namedtuple("User", ["name", "email"])
+    return Book, User
 
 def register_loan(loans: dict[Type[namedtuple], list[Type[namedtuple]]], popularity: Counter, user: Type[namedtuple], book: Type[namedtuple]) -> bool:
-    # Write here your code
-    pass
-
-
+    # Registra el préstamo del libro
+    loans[user].append(book)
+    # Incrementa la popularidad
+    popularity[book] += 1
+    return True
+    
 def register_return(loans: dict[Type[namedtuple], list[Type[namedtuple]]], user: Type[namedtuple], book: Type[namedtuple]) -> bool:
-    # Write here your code
-    pass
-
+    # Comprueba si el usuario tiene prestado el libro
+    if book in loans[user]:
+        # Elimina el libro 
+        loans[user].remove(book)
+        return True
+    return False
 
 def most_popular_books(popularity: Counter, N: int = 3) -> List[Tuple[namedtuple, int]]:
-    # Write here your code
-    pass
+    # Obtiene los libros más populares
+    return popularity.most_common(N)
 
 # Para probar el código, descomenta las siguientes líneas
 # if __name__ == "__main__":
