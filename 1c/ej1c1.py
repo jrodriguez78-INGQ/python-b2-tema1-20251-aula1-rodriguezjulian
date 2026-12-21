@@ -42,32 +42,39 @@ from typing import List
 
 
 def quicksort(arr: List[int]) -> List[int]:
+    # Caso base
     if len(arr) <= 1:
         return arr
-    pivot = 
-    left = 
-    middle = 
-    right = 
+    # Último elemento    
+    pivot = arr[-1]
+    left = [x for x in arr[:-1] if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr[:-1] if x > pivot]
+    # Ordena las sublistas y combina el resultado
     return quicksort(left) + middle + quicksort(right)
 
-
 def mergesort(arr: List[int]) -> List[int]:
+    # Listas de 0 o 1 elementos
     if len(arr) <= 1:
         return arr
-    middle = 
-    left = 
-    right = 
-    return merge(left, right)
-
+    # Divide la lista 
+    middle = len(arr) // 2
+    left = arr[:middle]
+    right = arr[middle:]
+    # Ordena las mitades y las mezcla
+    return merge(mergesort(left), mergesort(right))
 
 def merge(left: List[int], right: List[int]) -> List[int]:
-    result =
+    result = []
+    # Compara los primeros elementos
     while left and right:
-        if left[0] < 
-            result.append()
+        if left[0] < = right[0]:
+            result.append(left.pop(0))
         else:
-            result.append()
-    result.extend()
+            result.append(right.pop(0))
+    # Añade los restantes
+    result.extend(left)
+    result.extend(right)
     return result
 
 
