@@ -59,21 +59,34 @@ class Task(NamedTuple):
     
     
 tasks: Dict[int, Task] = {}
+# Contador para generar los ID
+next_task_id = 1
 
-
-def create_task(title: str) -> int:
-    # Write here your code
-    pass
-
+def create_task(title: str) -> int: global next_task_id
+    # Crea la tarea en pendiente
+    task = Task(next_task_id, title, TaskStatus.PENDING)
+    # Guarda la tarea en el diccionario
+    tasks[next_task_id] = task
+    # Guarda el ID y pasa al siguiente
+    task_id = next_task_id
+    next_task_id += 1
+    
+    return task_id
 
 def change_task_status(task_id: int, new_status: TaskStatus) -> bool:
-    # Write here your code
-    pass
+    # Comprueba si existe la tarea
+    if task_id not in tasks:
+        return False
+    # Crea una nueva tarea con el estado actualizado
+    task = tasks[task_id]._replace(status=new_status)
+    tasks[task_id] = task
+    return True
 
 
 def list_tasks() -> None:
-    # Write here your code
-    pass
+    # Saca todas las tareas
+    for task in tasks.values():
+        print(f"ID: {task.id}, Title: {task.title}, Status: {task.status.value}")
 
 
 # Para probar el código, descomenta las siguientes líneas 
