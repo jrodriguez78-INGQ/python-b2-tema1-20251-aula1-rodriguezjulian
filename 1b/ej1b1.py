@@ -45,26 +45,29 @@ from typing import List
 
 
 def mcd(a: int, b: int) -> int:
+    # Algoritmo de Euclides
+    a = abs(a)
+    b = abs(b)
     while b:
-        
+      a, b = b, a % b    
     return a
 
-
 def mcd_list(numbers: List[int]) -> int:
-    result = 
+    # Calcula el MCD
+    result = numbers[0]
     for number in numbers[1:]:
-        result = 
+        result = mcd(result, number) 
     return result
 
-
 def mcm(a: int, b: int) -> int:
-    return 
-
+    if a == 0 or b == 0:
+        return 0
+    return abs(a * b) // mcd(a, b)
 
 def mcm_list(numbers: List[int]) -> int:
-    result = 
+    result = numbers[0]
     for number in numbers[1:]:
-        result = 
+        result = mcm(result, number)
     return result
 
 
